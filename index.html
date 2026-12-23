@@ -166,7 +166,7 @@ let acc=null;
 const cfg=sp=>D[sp].cfg||{};
 
 // ---------- dados: nuvem (db), aparelho (localStorage) ou exemplos (memória) ----------
-const Q={};const er=e=>({codigo_invalido:'Código não encontrado. Confira com quem convidou você.',ja_tem_familia:'Você já participa de uma família. Saia dela antes de entrar em outra.',pendente:'Ainda há alterações para enviar. Conecte-se à internet e tente de novo.'})[(/codigo_invalido|ja_tem_familia|pendente/.exec(e?.message)||[])[0]]||(e?.status==429?'Muitas tentativas. Aguarde um pouco e tente de novo.':/expired|invalid/i.test(e?.message)?'Código incorreto ou vencido. Peça um novo.':'Não foi possível conectar. Verifique a internet e tente de novo.');
+const Q={};const er=e=>({codigo_invalido:'Código não encontrado. Confira com quem convidou você.',ja_tem_familia:'Você já participa de uma família. Saia dela antes de entrar em outra.',pendente:'Ainda há alterações para enviar. Conecte-se à internet e tente de novo.'})[(/codigo_invalido|ja_tem_familia|pendente/.exec(e?.message)||[])[0]]||(e?.status==429?'Muitas tentativas. Aguarde um pouco e tente de novo.':e?.status==500?'Não conseguimos enviar o e-mail com o código. Tente de novo mais tarde.':/expired|invalid/i.test(e?.message)?'Código incorreto ou vencido. Peça um novo.':'Não foi possível conectar. Verifique a internet e tente de novo.');
 const espera=async(b,fn)=>{if(b?.disabled)return;const t=b?.textContent;if(b){b.disabled=true;b.textContent='Aguarde…'}try{return await fn()}finally{if(b?.isConnected){b.disabled=false;b.textContent=t}}};
 const ref=(sp,id)=>db.collection(sp=='fam'?'familia':'data/users/'+uid).doc(id);
 function send(sp,id,fn,prev){
